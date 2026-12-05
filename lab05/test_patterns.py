@@ -1,5 +1,12 @@
 """Модульные тесты паттернов игры из lab04."""
 
+# При запуске файла кнопкой Run Python File пакет lab04 ищется от корня проекта.
+if __name__ == "__main__" and not __package__:
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import unittest
 from unittest.mock import Mock, create_autospec, patch
 
@@ -158,3 +165,7 @@ class DecoratorTests(unittest.TestCase):
         base.roll_damage.assert_called_once_with()
         self.assertIs(enemy.receive_hit(9), base.receive_hit.return_value)
         base.receive_hit.assert_called_once_with(5)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

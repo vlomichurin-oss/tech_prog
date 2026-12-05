@@ -1,5 +1,12 @@
 """Интеграционные тесты сохранения в настоящий временный файл."""
 
+# При запуске файла кнопкой Run Python File пакет lab04 ищется от корня проекта.
+if __name__ == "__main__" and not __package__:
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -47,3 +54,9 @@ class FileRepositoryTests(TestCase):
         self.assertEqual(restored.weapon.code, original.weapon.code)
         self.assertEqual(restored.armor.code, original.armor.code)
         self.assertEqual(restored.achievements, (Achievement.FIRST_BLOOD,))
+
+
+if __name__ == "__main__":
+    import unittest
+
+    unittest.main(verbosity=2)
