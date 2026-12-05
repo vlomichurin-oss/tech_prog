@@ -39,7 +39,7 @@ class HeroClass(Enum):
 
     # каждый класс сам собирает свою цепочку защиты: уклонение -> броня -> барьер;
     # звенья, которых у класса нет, в цепочку просто не попадают
-    def create_defense(self, armor: Armor, level: int) -> DamageHandler:
+    def defense_stats(self, level: int) -> tuple[float, int]:
         evasion = self.evasion
         barrier = self.barrier
         # с ростом уровня защита дополняется
@@ -49,6 +49,11 @@ class HeroClass(Enum):
             barrier = 15
         elif self is HeroClass.MAGE and level >= 3:
             evasion = 0.10
+
+        return evasion, barrier
+
+    def create_defense(self, armor: Armor, level: int) -> DamageHandler:
+        evasion, barrier = self.defense_stats(level)
 
         armor_handler = ArmorHandler(armor.defense)
         first: DamageHandler = armor_handler

@@ -4,6 +4,7 @@ from typing import Iterable
 
 from ..combat.combatant import Combatant
 from ..combat.hit import Hit
+from ..core.game_errors import InsufficientGoldError
 from ..defense.damage import Damage
 from ..defense.damage_handler import DamageHandler
 from ..item.armor import Armor
@@ -154,7 +155,7 @@ class Hero(Combatant):
 
     def spend_gold(self, amount: int) -> None:
         if amount > self._gold:
-            raise ValueError(f"Не хватает золота: нужно {amount}, есть {self._gold}")
+            raise InsufficientGoldError(f"Не хватает золота: нужно {amount}, есть {self._gold}")
 
         self._gold -= amount
 
