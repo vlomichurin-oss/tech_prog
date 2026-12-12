@@ -1,10 +1,13 @@
 class HeroNotFoundError(ValueError):
-    """The requested hero is not stored."""
+    def __init__(self, name: str):
+        super().__init__(f"Герой с именем {name} не существует")
 
 
 class HeroAlreadyExistsError(ValueError):
-    """A hero with this name is already stored."""
+    def __init__(self, name: str):
+        super().__init__(f"Герой с именем {name} уже существует")
 
 
 class InsufficientGoldError(ValueError):
-    """The hero cannot afford the purchase."""
+    def __init__(self, price: int, gold: int):
+        super().__init__(f"Не хватает золота: нужно {price}, есть {gold}")

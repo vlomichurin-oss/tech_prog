@@ -119,7 +119,11 @@ class Hero(Combatant):
 
     def roll_damage(self) -> Hit:
         hit = self._weapon.roll_damage()
-        return Hit(hit.damage + (self._level - 1) * DAMAGE_PER_LEVEL, hit.critical)
+        return Hit(hit.damage + self.level_damage_bonus, hit.critical)
+
+    @property
+    def level_damage_bonus(self) -> int:
+        return (self._level - 1) * DAMAGE_PER_LEVEL
 
     # урон герой больше не считает сам, а передает в первое звено своей цепочки защиты
     def receive_hit(self, amount: int) -> Damage:
@@ -155,7 +159,7 @@ class Hero(Combatant):
 
     def spend_gold(self, amount: int) -> None:
         if amount > self._gold:
-            raise InsufficientGoldError(f"Не хватает золота: нужно {amount}, есть {self._gold}")
+            raise InsufficientGoldError(amount, self._gold)
 
         self._gold -= amount
 

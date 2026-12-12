@@ -70,12 +70,19 @@ class GameFacade:
         kit = HeroClass.by_code(hero_class_code).starter_kit(self._catalog)
         return [kit.create_weapon(), kit.create_armor()]
 
+    def get_starter_kit(self, code: str) -> tuple[Item, Item]:
+        # Имя из методички; старый метод нужен консольной игре.
+        return tuple(self.starter_kit(code))
+
     @property
     def locations(self) -> list[Location]:
         return self._locations.all
 
     def location(self, code: str) -> Location:
         return self._locations.get(code)
+
+    def get_location(self, code: str) -> Location:
+        return self.location(code)
 
     @property
     def tactics(self) -> list[Tactic]:
@@ -87,6 +94,9 @@ class GameFacade:
                 return tactic
 
         raise UnknownCodeError("Тактика", code)
+
+    def get_tactic(self, code: str) -> Tactic:
+        return self.tactic(code)
 
     @property
     def showcase(self) -> list[Item]:
@@ -102,13 +112,16 @@ class GameFacade:
     def hero(self, name: str) -> Hero:
         hero = self._heroes.find_by_name(name)
         if hero is None:
-            raise HeroNotFoundError(f"Героя с именем {name} нет")
+            raise HeroNotFoundError(name)
 
         return hero
 
+    def get_hero(self, name: str) -> Hero:
+        return self.hero(name)
+
     def create_hero(self, name: str, hero_class_code: str) -> Hero:
         if self._heroes.find_by_name(name) is not None:
-            raise HeroAlreadyExistsError(f"Герой с именем {name} уже есть")
+            raise HeroAlreadyExistsError(name)
 
         hero_class = HeroClass.by_code(hero_class_code)
         hero = (
@@ -155,3 +168,6 @@ class GameFacade:
 
     def journal(self, hero_name: str) -> list[ExpeditionReport]:
         return self._journal.entries(hero_name)
+
+    def get_journal(self, name: str) -> list[ExpeditionReport]:
+        return self.journal(name)

@@ -29,10 +29,10 @@ class ConsoleView:
 
     # особенность класса героя: уклонение или магический барьер
     def describe_hero_class(self, hero_class: HeroClass) -> str:
-        if hero_class.evasion > 0:
-            return f"уклонение {round(hero_class.evasion * 100)}%"
-        if hero_class.barrier > 0:
-            return f"магический барьер {hero_class.barrier}"
+        if hero_class.evasion() > 0:
+            return f"уклонение {round(hero_class.evasion() * 100)}%"
+        if hero_class.barrier() > 0:
+            return f"магический барьер {hero_class.barrier()}"
 
         return "без особенностей"
 
