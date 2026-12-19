@@ -4,3 +4,5 @@ __pycache__/
 lab06/saves/
 saves/
 .venv/
+*.sqlite
+*.sqlite-*

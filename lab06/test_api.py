@@ -14,7 +14,7 @@ class GameApiTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.save = Path(self.temp.name) / "heroes.json"
-        self.client = TestClient(create_app(self.save))
+        self.client = self.enterContext(TestClient(create_app(self.save)))
         self.base = "/api/v1"
 
     def create_hero(self, name="Merlin", hero_class="mage"):
@@ -31,7 +31,8 @@ class GameApiTests(unittest.TestCase):
         self.assertEqual(created.status_code, 201)
         self.assertTrue(created.headers["Location"].startswith(f"{self.base}/heroes/"))
         self.assertEqual(self.client.get(created.headers["Location"]).json()["name"], "Мерлин")
-        self.assertEqual(TestClient(create_app(self.save)).get(created.headers["Location"]).json()["name"], "Мерлин")
+        with TestClient(create_app(self.save)) as restarted:
+            self.assertEqual(restarted.get(created.headers["Location"]).json()["name"], "Мерлин")
 
     def test_purchase_sale_equipment_and_state(self):
         self.create_hero("Archer", "ranger")
